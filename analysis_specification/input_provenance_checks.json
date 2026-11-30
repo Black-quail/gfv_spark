@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "input_files": [
+      {
+        "path": "step_6_2020.csv",
+        "sha256": "ea6c1df5c58a2e57688ce09583dd308a0977134dcef334c62d41e05db02f2ebd"
+      },
+      {
+        "path": "step_6_2021.csv",
+        "sha256": "a676561a2d421c07b0b01e355dc457c17d118e18fe7686614ffb5b5659082a2f"
+      },
+      {
+        "path": "step_6_2022.csv",
+        "sha256": "efa65cddd992d92ed1889d2aeae6aaec09d3147d20a15e8867de006e0aacbdfe"
+      },
+      {
+        "path": "step_6_2023.csv",
+        "sha256": "ce1ecb23f12d94834ab6a8b3b52cdb9315216a31902cc6c1e24979aa7228e563"
+      },
+      {
+        "path": "step_6_2024.csv",
+        "sha256": "f389004babf19963909f4df048a92c854cdfaba41fbc4638829d5bfaf7758c3b"
+      }
+    ]
+  }
+}

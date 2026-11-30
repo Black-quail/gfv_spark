@@ -1,0 +1,17 @@
+{
+  "status": "FROZEN",
+  "version": "1.0",
+  "scope": "Descriptive-name export of the adopted analysis; no methodological changes",
+  "files": {
+    "analysis_protocol.md": {
+      "path": "analysis_specification/analysis_protocol.md",
+      "sha256": "32a43f2cd4505c66c2e2b11560ad4530503bf8e61f1d0460dcc677fedbc8a225"
+    },
+    "output_contract.json": {
+      "path": "analysis_specification/output_contract.json",
+      "sha256": "e6b2cf7f85b201cb271e76a0b370a60f46fead11a93afc963e924ed410d0e0a2"
+    }
+  },
+  "source_contract_sha256": "92bc267cff4b9aa20ecbb66a2243035d5f1aa9f1f58b19e1b01802f2fc05afb4",
+  "source_protocol_sha256": "5cbe8b0f1af566402d005a687b3831e08900e4bbcf632e256b61f7e10de0c544"
+}

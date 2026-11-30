@@ -1,0 +1,206 @@
+{
+  "schema": "spark.analysis.specification.v1",
+  "status": "FROZEN",
+  "version": "1.0",
+  "population": {
+    "weight": {
+      "cap": 94.0,
+      "capped_mean": 13.736704722669312,
+      "retained_cbsas": 730
+    },
+    "ALL_rows_by_fold": [
+      17618,
+      18043,
+      19480
+    ],
+    "n_ge5": {
+      "rows_by_fold": [
+        8154,
+        7551,
+        7779
+      ],
+      "positives_by_fold": [
+        978,
+        247,
+        254
+      ]
+    }
+  },
+  "sources": {
+    "weekly_counts": {
+      "sha256": "f6dd5b97ec6565da6bf3362053aa1082e17e75a37e40f827e7b647e6b0ae7c2c"
+    }
+  },
+  "bootstrap": {
+    "seed": {
+      "B": 2000,
+      "value": 20260901
+    },
+    "comparisons": {
+      "groups": [
+        {
+          "id": "existing",
+          "population": [
+            "ALL",
+            "n>=5"
+          ],
+          "pairs": [
+            {
+              "a": "Primary/L2 GLM",
+              "b": "Primary/XGB"
+            },
+            {
+              "a": "Primary/EN GLM",
+              "b": "Primary/XGB"
+            },
+            {
+              "a": "Primary/TCN",
+              "b": "Primary/XGB"
+            },
+            {
+              "a": "Primary/TFT",
+              "b": "Primary/XGB"
+            },
+            {
+              "a": "Primary/N-BEATS",
+              "b": "Primary/XGB"
+            },
+            {
+              "a": "Primary/E0",
+              "b": "Primary/XGB"
+            },
+            {
+              "a": "Primary/E1",
+              "b": "Primary/XGB"
+            },
+            {
+              "a": "Primary/E2",
+              "b": "Primary/XGB"
+            },
+            {
+              "a": "Primary/E3",
+              "b": "Primary/XGB"
+            }
+          ],
+          "estimator": "fold_mean",
+          "additional_per_fold": [
+            "Primary/E3 - Primary/XGB"
+          ]
+        },
+        {
+          "id": "lag_only",
+          "population": [
+            "ALL",
+            "n>=5"
+          ],
+          "pairs": [
+            {
+              "a": "AdditionalFits/Lag-only",
+              "b": "Reference/Persistence (y_t)"
+            },
+            {
+              "a": "AdditionalFits/Lag-only",
+              "b": "Reference/Climatology (ISO wk)"
+            },
+            {
+              "a": "Primary/XGB",
+              "b": "AdditionalFits/Lag-only"
+            },
+            {
+              "a": "Primary/E3",
+              "b": "AdditionalFits/Lag-only"
+            }
+          ],
+          "estimator": "fold_mean"
+        },
+        {
+          "id": "predictor_group_ablation",
+          "population": [
+            "ALL",
+            "n>=5"
+          ],
+          "pairs": [
+            {
+              "a": "AdditionalFits/XGB/full",
+              "b": "AdditionalFits/XGB/rates_only"
+            },
+            {
+              "a": "AdditionalFits/XGB/full",
+              "b": "AdditionalFits/XGB/no_rates"
+            },
+            {
+              "a": "AdditionalFits/TCN/full",
+              "b": "AdditionalFits/TCN/rates_only"
+            },
+            {
+              "a": "AdditionalFits/TCN/full",
+              "b": "AdditionalFits/TCN/no_rates"
+            }
+          ],
+          "estimator": "fold_mean"
+        },
+        {
+          "id": "training_duration_sensitivity",
+          "population": [
+            "ALL",
+            "n>=5"
+          ],
+          "pairs": [
+            {
+              "a": "AdditionalFits/TCN/early_stopping",
+              "b": "AdditionalFits/TCN/full"
+            }
+          ],
+          "estimator": "fold_mean",
+          "reference_epochs": 40
+        }
+      ]
+    },
+    "n_ge5_marginal_CI": {
+      "rows": [
+        "L2 GLM",
+        "EN GLM",
+        "XGB",
+        "TCN",
+        "TFT",
+        "N-BEATS",
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "Lag-only",
+        "Persistence (y_t)",
+        "Climatology (ISO wk)",
+        "Prevalence (const)"
+      ]
+    }
+  },
+  "analyses": {
+    "current_rate_baseline": {
+      "features": [
+        "p_tilde"
+      ]
+    },
+    "predictor_group_ablation": {
+      "conditions": {
+        "full": 11,
+        "rates_only": [
+          "p_tilde",
+          "p_tilde_lag_1"
+        ],
+        "no_rates": 9
+      },
+      "folds": [
+        2022,
+        2023,
+        2024
+      ]
+    },
+    "fit_count": {
+      "predictor_group_ablation": 18,
+      "training_duration_sensitivity": 6,
+      "lag_only": 3,
+      "total": 27
+    }
+  }
+}

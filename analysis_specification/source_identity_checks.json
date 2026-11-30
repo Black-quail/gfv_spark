@@ -1,0 +1,26 @@
+{
+  "file_sha256": {
+    "ensemble_E0_oof.parquet": "dc0c186129fa45e2e8e52f22d8734a28654b5f1c14dfb8f91809e24bc5629c37",
+    "ensemble_E1_oof.parquet": "cc1e66c152e11ab013fc96ea23e63f06f5f2d9f5bdf37c86c1b1e71743cd12ab",
+    "ensemble_E2_oof.parquet": "61d93d3beb90ad8d33e3d07bc6802c11a622c97507e3f4403c0a20044bad8d54",
+    "ensemble_E3_oof.parquet": "8c6b1cb9c40e4b3b79672bd2a34cd2292f2ac86dad1fe509056fee1c18ecd8c6",
+    "ml_logit_l2_metro_oof.parquet": "7e636c821419aaf2dc4c5ad70521404a5f3cdbcf3dfe8a45aae688aa2858bc6d",
+    "ml_logit_l2_metro_oof_report.parquet": "8ed58f07b6f596ce7984fa727515de0ee325a48488055ceeb1442d4882e026c9",
+    "ml_logit_l2_metro_train_insample.parquet": "10bf56e64beb20ea9f8038be2c024f067e2140ca6019870c0d52554073bb484e",
+    "oof_nbeats_metroEA.parquet": "fc1c0b03f7e3133efeb1a423a19a8d22dc3bc635fc66c21feb72caf0ec4df0e5",
+    "oof_nbeats_metroEA_report.parquet": "8ac8e2643d16fcacef14ff798369da9f3973a07a41eb49e0ae2e804291f24b17",
+    "oof_tcn_metroEA.parquet": "54b8f7daccdb161479197aa0336bc1d90a1c44672dfefaaa47511442b10a43cd",
+    "oof_tcn_metroEA_report.parquet": "fb8f56c92a20a94faa63925a99be17826d257f23871d940ffac61a71d5ce22e2",
+    "oof_tft_metroEA.parquet": "08dfda00eca000253d3337d7753748123ead51f6512e574cdd8464cfd40b3ee0",
+    "oof_tft_metroEA_report.parquet": "92a5ee5238b324fba59647367ef96a651c0a73a93efe9dec93ef7b2aa4835454",
+    "panel_logit_en_metro_oof.parquet": "800929f8b19645e1eabd293b8f10c50f2d67e171c8fc3e1754f864969529eea8",
+    "panel_logit_en_metro_oof_report.parquet": "9f2fb54ec9d7bfef5ea596a364f9ce84f8b64859a5292657fa4816d3adaa8b07",
+    "panel_logit_en_metro_train_insample.parquet": "8e5cafaf8d29afb6593aae919f049c6595b6cf705d79a7a34ae52dad546719ff",
+    "xgb_logit_metro_oof.parquet": "f53e3d058be73d3b5ff9090f276b3c84a8ee11246670941048d6492641df8dd2",
+    "xgb_logit_metro_oof_report.parquet": "b5d432ecc9f5525bfb9f9f2717a8542a1ed53ec4d339184aaad7d2585f38c4b1",
+    "xgb_logit_metro_train_insample.parquet": "c95992b33a09d63eeb2ee868194875dab7b5814a3e22eb5b7528001119f5b41e"
+  },
+  "weight_reconstruction": {
+    "weekly_counts_sha256": "f6dd5b97ec6565da6bf3362053aa1082e17e75a37e40f827e7b647e6b0ae7c2c"
+  }
+}

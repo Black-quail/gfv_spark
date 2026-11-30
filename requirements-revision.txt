@@ -1,0 +1,12 @@
+# The model scripts require Python 3.12 or later for nested quotes in f-strings.
+# Numerical environment for the CPU revision batch (Python 3.14.0).
+numpy==2.5.2
+pandas==3.0.5
+scikit-learn==1.9.0
+scipy==1.18.1
+torch==2.13.0
+xgboost==3.4.1
+pyarrow==25.0.1
+matplotlib==3.11.1
+openpyxl==3.1.5
+requests==2.34.2
