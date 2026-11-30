@@ -1,6 +1,6 @@
 # SPARK forecasting analysis
 
-Code for *Predicting elevated symptom reporting activity one week ahead from participatory surveillance*. The study used Outbreaks Near Me (ONM) reports from the United States to predict whether an area's smoothed symptom-positive rate would reach or exceed a yearly threshold in the following week. The retrospective evaluation comprised 55,141 forecasts across 526 Core Based Statistical Areas in 2022–2024.
+Code for *Participatory surveillance data for local forecasts of elevated symptom reporting activity one week ahead*. The study used Outbreaks Near Me (ONM) reports from the United States to predict whether an area's smoothed symptom-positive rate would reach or exceed a yearly threshold in the following week. The retrospective evaluation comprised 55,141 forecasts across 526 Core Based Statistical Areas in 2022–2024.
 
 ## Run the synthetic example
 
