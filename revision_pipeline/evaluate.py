@@ -43,11 +43,9 @@ def calibration_line(y, p, w) -> Tuple[float, float]:
 
 def discrete_metrics(y, p, w, thr) -> Dict[str, float]:
     """thr may be a scalar or a per-row array (pooled rows keep their fold's thr_B)."""
-    if thr is None:
-        return {"Accuracy": np.nan, "F1": np.nan, "MCC": np.nan, "alert_rate": np.nan}
     thr = np.broadcast_to(np.asarray(thr, dtype=float), np.shape(p))
     if not np.all(np.isfinite(thr)):
-        return {"Accuracy": np.nan, "F1": np.nan, "MCC": np.nan, "alert_rate": np.nan}
+        return dict.fromkeys(("Accuracy", "Precision", "Recall", "F1", "MCC", "alert_rate"), np.nan)
     yhat = (p >= thr).astype(int)
     yt = y.astype(int)
     tp = float(w[(yhat == 1) & (yt == 1)].sum())
@@ -61,7 +59,10 @@ def discrete_metrics(y, p, w, thr) -> Dict[str, float]:
     f1 = (2 * tp / f1_den) if f1_den > 0 else np.nan
     den = np.sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn))
     mcc = ((tp * tn - fp * fn) / den) if den > 0 else np.nan
-    return {"Accuracy": acc, "F1": f1, "MCC": mcc, "alert_rate": (tp + fp) / tot if tot > 0 else np.nan}
+    return {"Accuracy": acc,
+            "Precision": tp / (tp + fp) if tp + fp > 0 else np.nan,
+            "Recall": tp / (tp + fn) if tp + fn > 0 else np.nan,
+            "F1": f1, "MCC": mcc, "alert_rate": (tp + fp) / tot if tot > 0 else np.nan}
 
 
 def core_metrics(y, p, w) -> Dict[str, float]:
@@ -77,7 +78,7 @@ def _mean_strict(x) -> float:
     return float(np.asarray(x, dtype=float).mean())
 
 
-METRIC_COLS = ["AP", "AUROC", "Brier", "ECE", "calib_intercept", "calib_slope", "Accuracy", "F1", "MCC", "alert_rate"]
+METRIC_COLS = ["AP", "AUROC", "Brier", "ECE", "calib_intercept", "calib_slope", "Accuracy", "Precision", "Recall", "F1", "MCC", "alert_rate"]
 
 
 def split_series_id(series_id: str) -> Tuple[str, str, str]:

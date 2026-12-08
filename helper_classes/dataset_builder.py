@@ -333,8 +333,8 @@ def _eligible_mask_for_threshold(df: pd.DataFrame) -> np.ndarray:
     return (w > 0) & (nrep > 0) & np.isfinite(rate)
 
 
-def compute_fold_T0p9(train_df: pd.DataFrame, policy: ThresholdPolicy) -> float:
-    """Compute the fold-specific training quantile threshold."""
+def threshold_sample(train_df: pd.DataFrame, policy: ThresholdPolicy) -> pd.DataFrame:
+    """Earlier origin–target pairs used for the quantile, before the history filter."""
     base_ok = _eligible_mask_for_threshold(train_df)
     if not np.any(base_ok):
         raise ValueError("No eligible training rows for threshold computation.")
@@ -342,8 +342,12 @@ def compute_fold_T0p9(train_df: pd.DataFrame, policy: ThresholdPolicy) -> float:
     ys = pd.to_numeric(train_df["year_snap"], errors="coerce").to_numpy(dtype=int)
     post_ok = base_ok & (ys >= int(policy.post_start_year))
     use_ok = post_ok if np.any(post_ok) else base_ok
+    return train_df.loc[use_ok]
 
-    rate = pd.to_numeric(train_df.loc[use_ok, RATE_LEAD1_COL], errors="coerce").to_numpy(dtype=float)
+def compute_fold_T0p9(train_df: pd.DataFrame, policy: ThresholdPolicy) -> float:
+    """Compute the fold-specific training quantile threshold."""
+    sample = threshold_sample(train_df, policy)
+    rate = pd.to_numeric(sample[RATE_LEAD1_COL], errors="coerce").to_numpy(dtype=float)
     return float(np.quantile(rate, float(policy.q_event)))
 
 

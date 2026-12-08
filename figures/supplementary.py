@@ -21,12 +21,13 @@ PR_SERIES = [
     ("AdditionalFits/Lag-only", "Lag-only logistic", BLACK, ":"),
 ]
 CALIBRATION_SERIES = [
-    ("Primary/E3", "E3", BLUE, "-", "o"),
+    ("Primary/E3", "E3 ensemble", BLUE, "-", "o"),
     ("Primary/XGB", "XGBoost", ORANGE, "--", "s"),
     ("Primary/TCN", "TCN", GREY, "-.", "^"),
     ("Primary/L2 GLM", "L2 logistic", BLACK, ":", "D"),
 ]
-POPULATIONS = ["ALL", "n>=5"]
+POPULATIONS = ("ALL", "n>=5")
+PANEL_TITLES = ("a  All eligible forecasts", "b  ≥5 target-week reports")
 
 
 def polish(ax):
@@ -56,9 +57,14 @@ def pooled_pr(eval_dir, ci_path):
                               columns=["n_target", "y_true", "weight"] + [s[0] for s in PR_SERIES])
     pooled = read_pooled(eval_dir / "metrics_pooled.csv")
     intervals = read_pooled(ci_path)
-    fig, axes = plt.subplots(1, 2, figsize=(9.2, 5.5), sharex=True, sharey=True)
-    fig.subplots_adjust(left=.08, right=.98, bottom=.34, top=.93, wspace=.1)
-    for ax, pop, title in zip(axes, POPULATIONS, ("A  ALL", "B  Target-week reports ≥5")):
+    # Preserve each panel's width while adding 12 points between the recall axes.
+    width = 9.2
+    panel_width = (.98 - .08) * width / 2.1
+    gap = 12 / 72
+    fig, axes = plt.subplots(1, 2, figsize=(width + gap, 5.5), sharex=True, sharey=True)
+    fig.subplots_adjust(left=.08 * width / (width + gap), right=1 - .02 * width / (width + gap),
+                        bottom=.34, top=.93, wspace=.1 + gap / panel_width)
+    for ax, pop, title in zip(axes, POPULATIONS, PANEL_TITLES):
         rows = population_rows(aligned, pop)
         y, w = rows.y_true.to_numpy(), rows.weight.to_numpy()
         for sid, label, color, style in PR_SERIES:
@@ -123,8 +129,8 @@ def reliability(eval_dir):
                               columns=["n_target", "y_true", "weight"] + [s[0] for s in CALIBRATION_SERIES])
     pooled = read_pooled(eval_dir / "metrics_pooled.csv")
     fig, axes = plt.subplots(1, 2, figsize=(9.2, 4.9), sharex=True, sharey=True)
-    fig.subplots_adjust(bottom=.30, left=.09, right=.98, top=.91, wspace=.08)
-    for ax, pop, title in zip(axes, POPULATIONS, ("A  All forecasts", "B  Target-week reports ≥5")):
+    fig.subplots_adjust(bottom=.30, left=.09, right=.98, top=.91, wspace=.13)
+    for ax, pop, title in zip(axes, POPULATIONS, PANEL_TITLES):
         rows = population_rows(aligned, pop)
         weights, events = rows.weight.to_numpy(), rows.y_true.to_numpy()
         ax.plot([0, 1], [0, 1], c="#aaa", lw=1, ls="--")
@@ -146,7 +152,8 @@ def reliability(eval_dir):
             check_metric(ece, pooled.at[(sid, pop), "ECE"], f"{label} ECE")
             ax.plot(predicted, observed, color=color, ls=style, marker=marker, ms=4, lw=1.1,
                     label=f"{label}  pooled ECE {ece:.3f}")
-        ax.set(xlim=(0, 1), ylim=(0, 1), xlabel="Weighted mean predicted probability", title=title)
+        ax.set(xlim=(0, 1), ylim=(0, 1), xlabel="Weighted mean predicted probability")
+        ax.set_title(title, loc="left", fontweight="bold")
         ax.spines[["top", "right"]].set_visible(False)
         ax.legend(loc="upper center", bbox_to_anchor=(.5, -.2), frameon=False, fontsize=8.5)
     axes[0].set_ylabel("Weighted observed event frequency")
@@ -165,6 +172,9 @@ def main():
     args = parser.parse_args()
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.titlesize": 11,
                          "axes.labelsize": 10, "pdf.fonttype": 42, "savefig.facecolor": "white"})
+    if args.figure != "reliability":
+        plt.rcParams.update({"axes.edgecolor": "#777777", "text.color": BLACK,
+                             "axes.labelcolor": BLACK, "xtick.color": BLACK, "ytick.color": BLACK})
     if args.figure == "pr":
         fig = pooled_pr(args.eval_dir, args.pooled_ci)
     elif args.figure == "loss":
@@ -172,7 +182,8 @@ def main():
     else:
         fig = reliability(args.eval_dir)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(args.output, dpi=220, bbox_inches="tight", pad_inches=.12)
+    fig.savefig(args.output, dpi=220, bbox_inches="tight",
+                pad_inches=.1 if args.figure == "reliability" else .12)
     plt.close(fig)
 
 
